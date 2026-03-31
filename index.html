@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lawn Care Pro Templates – FAQ</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+  :root {
+    --green-deep:    #1a3d1a;
+    --green-mid:     #2d6a2d;
+    --green-bright:  #3d8b3d;
+    --green-pale:    #e8f5e9;
+    --green-mist:    #f0f7f0;
+    --earth:         #5c4033;
+    --earth-warm:    #7a5548;
+    --earth-pale:    #fdf3ed;
+    --gold:          #c8991a;
+    --gold-light:    #f5d87a;
+    --ink:           #1a1a1a;
+    --mid:           #4a4a4a;
+    --pale:          #f7f7f5;
+    --white:         #ffffff;
+    --border:        rgba(45,106,45,0.15);
+  }
+ 
+  html { scroll-behavior: smooth; }
+ 
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--pale);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+ 
+  /* ── TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 10% 10%, rgba(45,106,45,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 90%, rgba(92,64,51,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+ 
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    background: var(--green-deep);
+    overflow: hidden;
+    padding: 64px 40px 56px;
+    text-align: center;
+    z-index: 1;
+  }
+ 
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 28px,
+        rgba(255,255,255,0.025) 28px,
+        rgba(255,255,255,0.025) 29px
+      );
+  }
+ 
+  /* Decorative leaf shapes */
+  .leaf-deco {
+    position: absolute;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+  .leaf-deco.left {
+    left: -60px; top: -20px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, var(--green-bright) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .leaf-deco.right {
+    right: -40px; bottom: -40px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, var(--gold-light) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+ 
+  .header-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: rgba(200,153,26,0.18);
+    border: 1px solid rgba(200,153,26,0.4);
+    color: var(--gold-light);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+    position: relative;
+  }
+  .header-badge::before { content: '🌿'; font-size: 13px; }
+ 
+  header h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    color: var(--white);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    position: relative;
+    margin-bottom: 14px;
+  }
+ 
+  header h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+ 
+  header p.subhead {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    letter-spacing: 0.2px;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+  }
+ 
+  /* ── CATEGORY PILL NAV ── */
+  .cat-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247,247,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 40px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: slideDown 0.4s ease both;
+  }
+ 
+  @keyframes slideDown {
+    from { transform: translateY(-10px); opacity: 0; }
+    to   { transform: translateY(0);     opacity: 1; }
+  }
+ 
+  .cat-pill {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--white);
+    color: var(--mid);
+    border-color: rgba(0,0,0,0.1);
+    text-decoration: none;
+    display: inline-block;
+  }
+  .cat-pill:hover, .cat-pill.active {
+    background: var(--green-mid);
+    color: var(--white);
+    border-color: var(--green-mid);
+  }
+ 
+  /* ── MAIN LAYOUT ── */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+ 
+  /* ── CATEGORY SECTION ── */
+  .faq-section {
+    margin-bottom: 52px;
+    animation: fadeUp 0.5s ease both;
+  }
+ 
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+ 
+  .faq-section:nth-child(1) { animation-delay: 0.05s; }
+  .faq-section:nth-child(2) { animation-delay: 0.1s; }
+  .faq-section:nth-child(3) { animation-delay: 0.15s; }
+  .faq-section:nth-child(4) { animation-delay: 0.2s; }
+ 
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+ 
+  .section-label .icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+    flex-shrink: 0;
+  }
+ 
+  .section-label h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 21px;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+ 
+  .section-divider {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+ 
+  /* ── FAQ ITEM ── */
+  .faq-item {
+    background: var(--white);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.25s, border-color 0.25s;
+  }
+ 
+  .faq-item:hover {
+    box-shadow: 0 4px 20px rgba(45,106,45,0.08);
+    border-color: rgba(45,106,45,0.3);
+  }
+ 
+  .faq-item.open {
+    border-color: rgba(45,106,45,0.4);
+    box-shadow: 0 6px 24px rgba(45,106,45,0.1);
+  }
+ 
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 20px 22px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    transition: background 0.2s;
+  }
+ 
+  .faq-q:hover { background: var(--green-mist); }
+  .faq-item.open .faq-q { background: var(--green-mist); }
+ 
+  .q-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--green-pale);
+    color: var(--green-mid);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, color 0.2s;
+  }
+ 
+  .faq-item.open .q-num {
+    background: var(--green-mid);
+    color: var(--white);
+  }
+ 
+  .q-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+ 
+  .q-arrow {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s, transform 0.3s;
+    font-size: 13px;
+    color: var(--green-mid);
+  }
+ 
+  .faq-item.open .q-arrow {
+    background: var(--green-mid);
+    color: var(--white);
+    transform: rotate(180deg);
+  }
+ 
+  .faq-a {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+ 
+  .faq-item.open .faq-a {
+    max-height: 300px;
+  }
+ 
+  .faq-a-inner {
+    padding: 0 22px 20px 64px;
+    font-size: 14.5px;
+    color: var(--mid);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+ 
+  .faq-a-inner strong {
+    color: var(--green-mid);
+    font-weight: 600;
+  }
+ 
+  .faq-a-inner .tip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green-pale);
+    border-left: 3px solid var(--green-mid);
+    border-radius: 0 6px 6px 0;
+    padding: 7px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--green-deep);
+    font-weight: 500;
+  }
+ 
+  .faq-a-inner .warn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--earth-pale);
+    border-left: 3px solid var(--earth);
+    border-radius: 0 6px 6px 0;
+    padding: 7px 12px;
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--earth);
+    font-weight: 500;
+  }
+ 
+  /* ── FOOTER STRIP ── */
+  .faq-footer {
+    margin-top: 24px;
+    padding: 28px 32px;
+    background: linear-gradient(135deg, var(--green-deep) 0%, #2a5a2a 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    position: relative;
+    overflow: hidden;
+  }
+ 
+  .faq-footer::before {
+    content: '🌿';
+    position: absolute;
+    right: 24px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 80px;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+ 
+  .faq-footer-text strong {
+    display: block;
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+ 
+  .faq-footer-text p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+  }
+ 
+  .faq-footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,153,26,0.2);
+    border: 1.5px solid rgba(200,153,26,0.5);
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+ 
+  /* ── SEARCH ── */
+  .search-wrap {
+    position: relative;
+    max-width: 520px;
+    margin: 0 auto 44px;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 14px 20px 14px 46px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .search-wrap input:focus {
+    border-color: var(--green-mid);
+    box-shadow: 0 0 0 3px rgba(45,106,45,0.12);
+  }
+  .search-icon {
+    position: absolute;
+    left: 16px; top: 50%;
+    transform: translateY(-50%);
+    color: #aaa;
+    font-size: 16px;
+    pointer-events: none;
+  }
+ 
+  @media (max-width: 600px) {
+    header { padding: 48px 20px 40px; }
+    main { padding: 36px 16px 60px; }
+    .cat-nav { padding: 12px 16px; }
+    .faq-a-inner { padding-left: 22px; }
+    .faq-footer { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+ 
+<header>
+  <div class="leaf-deco left"></div>
+  <div class="leaf-deco right"></div>
+  <div class="header-badge">Template Pack Support</div>
+  <h1>Lawn Care &amp; Landscaping<br><em>Pro Templates</em> — FAQ</h1>
+  <p class="subhead">Everything you need to get set up, customized, and running in under 30 minutes.</p>
+</header>
+ 
+<nav class="cat-nav" aria-label="Filter by category">
+  <a class="cat-pill active" href="#" data-cat="all">All Questions</a>
+  <a class="cat-pill" href="#" data-cat="setup">⚙️ Setup</a>
+  <a class="cat-pill" href="#" data-cat="docs">📄 Documents</a>
+  <a class="cat-pill" href="#" data-cat="excel">📊 Excel / Sheets</a>
+  <a class="cat-pill" href="#" data-cat="legal">⚖️ Legal</a>
+  <a class="cat-pill" href="#" data-cat="support">💬 Support</a>
+</nav>
+ 
+<main>
+ 
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" placeholder="Search questions… e.g. 'Google Docs', 'contract', 'Excel'" autocomplete="off">
+  </div>
+ 
+  <!-- SETUP -->
+  <div class="faq-section" data-section="setup">
+    <div class="section-label">
+      <div class="icon" style="background:#e8f5e9;">⚙️</div>
+      <h2>Getting Set Up</h2>
+      <div class="section-divider"></div>
+    </div>
+ 
+    <div class="faq-item" data-cat="setup" data-keywords="google docs microsoft word libreoffice docx files work open compatible">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">1</span>
+        <span class="q-text">Do the files work with Google Docs / Microsoft Word?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          Yes. All <strong>.docx files</strong> open in Microsoft Word, Google Docs (free), or LibreOffice. The Excel tracker works in both <strong>Microsoft Excel</strong> and <strong>Google Sheets</strong>.
+          <br><span class="tip">✅ No paid software required — Google Docs and Google Sheets are completely free.</span>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="faq-item" data-cat="setup" data-keywords="business name replace company logo brand customize update">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">2</span>
+        <span class="q-text">How do I put my business name on everything?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          Open any document → <strong>Ctrl+F</strong> (or <strong>Cmd+F</strong> on Mac) → type <code style="background:#f0f0f0;padding:2px 6px;border-radius:4px;font-size:13px;">[YOUR COMPANY NAME]</code> → replace with your own name. Do this once and it updates everywhere.
+          <br><span class="tip">⏱ Takes under 5 minutes per document.</span>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="faq-item" data-cat="setup" data-keywords="mobile phone iphone android app only">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">3</span>
+        <span class="q-text">I'm on mobile only — can I still use these?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          Yes. Download the files to your phone, open in the free <strong>Google Docs</strong> / <strong>Google Sheets</strong> apps, and edit on the go. All templates are mobile-friendly in those apps.
+          <br><span class="tip">📱 Google Docs and Sheets apps are free on iOS and Android.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- DOCUMENTS -->
+  <div class="faq-section" data-section="docs">
+    <div class="section-label">
+      <div class="icon" style="background:#fdf3ed;">📄</div>
+      <h2>Using the Documents</h2>
+      <div class="section-divider"></div>
+    </div>
+ 
+    <div class="faq-item" data-cat="docs" data-keywords="before after photos add insert picture form word docs">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">4</span>
+        <span class="q-text">How do I add photos to the Before/After form?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          <strong>In Word:</strong> click the placeholder box → Insert → Pictures → This Device (or drag a photo from your phone).<br>
+          <strong>In Google Docs:</strong> delete the placeholder text and drag the photo straight in.
+          <br><span class="tip">⚡ 15 seconds per photo once you're set up.</span>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="faq-item" data-cat="docs" data-keywords="residential commercial clients estimate separate both types">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">5</span>
+        <span class="q-text">Can I use these for both residential and commercial clients?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          Yes — the pack includes <strong>separate residential and commercial estimate templates</strong>, each built for that client type. The contract, invoice, waiver, and photo form all work for both.
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- EXCEL -->
+  <div class="faq-section" data-section="excel">
+    <div class="section-label">
+      <div class="icon" style="background:#e8f5e9;">📊</div>
+      <h2>Excel &amp; Google Sheets Tracker</h2>
+      <div class="section-divider"></div>
+    </div>
+ 
+    <div class="faq-item" data-cat="excel" data-keywords="excel open download upload google sheets drive xlsx">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">6</span>
+        <span class="q-text">How do I open the Excel file?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          Download the <strong>.xlsx file</strong>. Open in Microsoft Excel <em>or</em> upload to Google Drive → right-click → Open with Google Sheets. All formulas work in both.
+          <br><span class="tip">☁️ In Google Sheets, use File → Share to give team members access.</span>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="faq-item" data-cat="excel" data-keywords="customize edit formulas yellow cells labor total subtotal tax invoice">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">7</span>
+        <span class="q-text">What if I need to customize the Excel tracker?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          It's fully editable. Change any number in the <strong>yellow cells</strong> and the formulas update automatically — labor total, subtotal, tax, and invoice total all recalculate instantly. All formulas are visible and <strong>Google Sheets compatible</strong>.
+          <br><span class="tip">🟡 Yellow = enter your data. Green = auto-calculated (leave these alone).</span>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- LEGAL -->
+  <div class="faq-section" data-section="legal">
+    <div class="section-label">
+      <div class="icon" style="background:#fdf3ed;">⚖️</div>
+      <h2>Legal &amp; License</h2>
+      <div class="section-divider"></div>
+    </div>
+ 
+    <div class="faq-item" data-cat="legal" data-keywords="contract waiver legal binding state attorney law enforceable">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">8</span>
+        <span class="q-text">Is the contract and waiver legally binding in my state?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          The language is standard professional wording used by lawn care businesses, but these are <strong>templates, not legal advice</strong>. We recommend having a local attorney review them for your specific state's requirements.
+          <br><span class="warn">⚖️ The disclaimer is already included in the waiver document itself.</span>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="faq-item" data-cat="legal" data-keywords="sell share resell license other people distribute">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">9</span>
+        <span class="q-text">Can I sell or share these templates with other people?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          <strong>No.</strong> These are for your <strong>personal business use only</strong>. Reselling or sharing violates the license agreement included with your purchase.
+          <br><span class="warn">🚫 Redistribution is not permitted under any circumstances.</span>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="faq-item" data-cat="legal" data-keywords="lifetime updates future improvements free email">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">10</span>
+        <span class="q-text">Are there lifetime updates?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          Yes. Any future improvements to the pack will be <strong>emailed to you at no extra cost</strong>. Keep an eye on the inbox you used to purchase.
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- SUPPORT -->
+  <div class="faq-section" data-section="support">
+    <div class="section-label">
+      <div class="icon" style="background:#e8f5e9;">💬</div>
+      <h2>Support &amp; Refunds</h2>
+      <div class="section-divider"></div>
+    </div>
+ 
+    <div class="faq-item" data-cat="support" data-keywords="refund money back guarantee problem doesnt work issue">
+      <button class="faq-q" aria-expanded="false">
+        <span class="q-num">11</span>
+        <span class="q-text">What if the templates don't save me time or I have a problem?</span>
+        <span class="q-arrow">▾</span>
+      </button>
+      <div class="faq-a" role="region">
+        <div class="faq-a-inner">
+          <strong>30-day money-back guarantee.</strong> Just reply to your purchase receipt or email us and we'll refund immediately — no questions asked, no hoops to jump through.
+          <br><span class="tip">🛡️ Zero risk. If it doesn't work for you, you don't pay.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <!-- FOOTER STRIP -->
+  <div class="faq-footer">
+    <div class="faq-footer-text">
+      <strong>Still have a question?</strong>
+      <p>Reply to your purchase receipt and we'll get back to you within 1 business day.</p>
+    </div>
+    <div class="faq-footer-badge">🛡️ 30-Day Money-Back Guarantee</div>
+  </div>
+ 
+</main>
+ 
+<script>
+  // ── ACCORDION ──
+  document.querySelectorAll('.faq-q').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // close all
+      document.querySelectorAll('.faq-item.open').forEach(el => {
+        el.classList.remove('open');
+        el.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+ 
+  // ── CATEGORY FILTER ──
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const cat = pill.dataset.cat;
+      filterFAQ(cat, document.getElementById('searchInput').value.trim());
+    });
+  });
+ 
+  // ── SEARCH ──
+  document.getElementById('searchInput').addEventListener('input', e => {
+    const activeCat = document.querySelector('.cat-pill.active')?.dataset.cat || 'all';
+    filterFAQ(activeCat, e.target.value.trim());
+  });
+ 
+  function filterFAQ(cat, query) {
+    const q = query.toLowerCase();
+    let anyVisible = false;
+ 
+    document.querySelectorAll('.faq-item').forEach(item => {
+      const itemCat = item.dataset.cat;
+      const keywords = (item.dataset.keywords || '').toLowerCase();
+      const questionText = (item.querySelector('.q-text')?.textContent || '').toLowerCase();
+      const answerText = (item.querySelector('.faq-a-inner')?.textContent || '').toLowerCase();
+ 
+      const catMatch = (cat === 'all') || (itemCat === cat);
+      const queryMatch = !q || keywords.includes(q) || questionText.includes(q) || answerText.includes(q);
+      const visible = catMatch && queryMatch;
+ 
+      item.style.display = visible ? '' : 'none';
+      if (visible) anyVisible = true;
+    });
+ 
+    // Show/hide sections based on whether they have visible items
+    document.querySelectorAll('.faq-section').forEach(section => {
+      const hasVisible = [...section.querySelectorAll('.faq-item')].some(i => i.style.display !== 'none');
+      section.style.display = hasVisible ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
+ 
